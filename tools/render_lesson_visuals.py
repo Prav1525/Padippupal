@@ -489,11 +489,11 @@ def diagram(d, kind, data):
     elif kind == "tea_filter":
         d.polygon([(300,250),(780,250),(600,470),(480,470)],fill="#F3EAFE",outline=INK)
         d.line((480,470,600,470),fill=INK,width=7)
-        d.line((540,470,540,555),fill=BLUE,width=8)
+        d.line((540,470,540,535),fill=BLUE,width=8)
         for x in range(400,690,45): d.ellipse((x,290,x+18,308),fill="#9B7545",outline=INK)
-        d.rounded_rectangle((455,555,625,620),radius=16,fill="#BFE4F2",outline=INK,width=4)
+        d.rounded_rectangle((455,535,625,598),radius=16,fill="#BFE4F2",outline=INK,width=4)
         label(d,(540,210),"Cloth catches tea leaves; tea passes through",27,BLUE,True,anchor="mm")
-        label(d,(540,610),"FILTERED TEA",24,INK,True,anchor="mm")
+        label(d,(540,636),"FILTERED TEA",23,INK,True,anchor="mm")
     elif kind == "seed_germination":
         d.line((540,360,540,530),fill="#39834A",width=13)
         d.ellipse((445,280,540,375),fill="#8BCB83",outline="#286B3A",width=4)

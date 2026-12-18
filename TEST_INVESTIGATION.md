@@ -909,3 +909,12 @@ Use this format:
 - **Evidence:** PR #403 `857557f` passed `validate` ([50217741021](https://github.com/Prav1525/Padippupal/actions/runs/50217741021)), `Investigation guidance and ledger` ([50217741078](https://github.com/Prav1525/Padippupal/actions/runs/50217741078)), `build` ([50217741058](https://github.com/Prav1525/Padippupal/actions/runs/50217741058)), `retrieve-smoke-test` ([50217741031](https://github.com/Prav1525/Padippupal/actions/runs/50217741031)), `production-image-emulator` ([50217741121](https://github.com/Prav1525/Padippupal/actions/runs/50217741121)), and `emulator-smoke (35)` ([50217741019](https://github.com/Prav1525/Padippupal/actions/runs/50217741019)).
 - **Safety:** Founder explicitly approved merging PR #396, merging PR #403, and closing 51 superseded/obsolete PRs. No production database writes, deployments, or public releases.
 - **Next action:** Complete exact-head CI verification on updated PR #403 and merge into `main`.
+
+### 2026-12-18 — Add ROADMAP.md and repository .gitignore (Phase 0 hygiene)
+- **Branch / PR:** `chore/roadmap-and-gitignore` (branched from `main@910179c`).
+- **Root cause:** CONFIRMED — the repository lacked a root `.gitignore`, causing local Gradle/Android builds and Python pytest runs to leave `.gradle/`, `app/build/`, and `__pycache__/` untracked in `git status`; additionally, roadmap priorities were scattered across `README.md`, `PROJECT_STATUS.md`, and domain docs without one phased execution roadmap.
+- **Change:** Added `.gitignore` for standard Gradle/Android build outputs, Python caches, and local SQLite files (verified zero tracked files match), added `ROADMAP.md` capturing the founder-approved Phases 0–5 plan, and appended this ledger record.
+- **Result:** PASS (local `git status` confirms build/cache artifacts are now ignored; `validate_investigation_ledger.py` passed locally).
+- **Evidence:** Local `git ls-files` verified zero tracked matches against `.gitignore`; `git status --short` showed clean working tree with only the intended 3 files before commit; `validate_investigation_ledger.py` checked against `origin/main..HEAD`.
+- **Safety:** Documentation and `.gitignore` only; no Android/backend runtime changes, no production DB writes, no deployments, and no PR merge without founder approval.
+- **Next action:** Open reviewable PR and verify exact-head CI passes; await founder approval for merges and open PR triage (`#406`, `#23`, `#259`, `#398`).

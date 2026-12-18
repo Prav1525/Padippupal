@@ -2,7 +2,7 @@
 
 **Snapshot date:** 2026-12-18
 **Default branch:** `main`
-**Main commit at inspection:** `3559fafd67d830ea6464bb9ea25ff2b123952e6d`
+**Main commit at inspection:** `52166ff` (after PR #396 merge)
 **Repository:** https://github.com/Prav1525/Padippupal
 
 > Dated handoff only, not a live dashboard. Re-fetch GitHub, CI and deployed environments before relying on this snapshot.
@@ -18,24 +18,23 @@
 - Product documentation explicitly distinguishes prototype/roadmap capability from verified shipped capability. See `README.md`, `docs/CONCEPT_MASTERY.md`, `docs/LIVE_TEACHING_DESIGN.md`, and `docs/SYNTHESIS_VISUAL_MAPPING.md`.
 
 ## Current GitHub snapshot
-- `main`: `3559fafd67d830ea6464bb9ea25ff2b123952e6d`.
-- Recent merged PRs on `main` (2026-11-08 to 2026-11-10):
+- `main`: `52166ff` (PR #396 merged; PR #403 repo hygiene landing next).
+- Recent merged PRs on `main`:
+  - **#396**: Correct lesson diagram label clipping and safe margins (batch 1, renderer source verified; production PNG staging remains separate).
   - **#309**: Fix live tutor scrolling and module-by-module lesson layout.
   - **#305**: Fix clipped tutor images and align approved lesson diagrams.
   - **#296**: Verify production lesson image delivery end to end.
   - **#292**: Render all lesson images mapped to the same teaching step.
   - **#283 / #276 / #274 / #264 / #261**: Repeatable lesson visual curation pipeline, coverage audit, and protected class-wide PNG/URL lesson image ingestion.
-- **Open PRs at inspection:** 55 total open PRs, including many older/superseded drafts and branches from late October / early November awaiting founder triage/closure. Active recent PRs include:
+- **Remaining open PRs after 2026-12-18 triage (51 superseded/obsolete PRs closed with founder approval):**
   - **#398** *(Draft, `feat/local-codex-executor`)* — Connect PadippuPal Proceed to local Termux Codex executor.
-  - **#396** *(Open, `fix/lesson-image-content-alignment-batch-1`)* — Correct lesson diagram label clipping and safe margins (batch 1).
-  - **#281** *(Open, `feat/class6-missing-module-visuals`, conflicting)* — Create missing Class 6 module visuals.
-  - **#259 / #257** *(Open, conflicting)* — Gemini quota auto-retry and curated web-image ingestion.
-  - **#227** *(Open, `feat/science-stored-language-synthesis`)* — Store Tanglish and Tamil versions of approved Science synthesis lessons.
+  - **#259** *(Open, `fix/gemini-quota-auto-retry`, conflicting)* — Retry automatic Gemini image generation after quota throttling.
+  - **#23** *(Open, `feature/diary-planner-date-dedupe`, mergeable)* — Make diary-to-planner imports date-safe and idempotent.
 
 ## Current priorities
-1. **Repository hygiene:** Remove completed one-off workflows (`diagnose-polaris-image.yml`, `ingest-polaris-image.yml`, `pending-upload-smoke-once.yml`), keep `replace-flagged-lesson-images.yml` (still referenced by `lesson-visual-render-tests.yml`), refresh status/handoff docs, triage/close obsolete open PRs with founder confirmation, and finish visual alignment PR #396.
-2. **Modularization & testability:** Incrementally split `TutorScreen.kt` (~3,022 lines) and `backend/app.py` (~4,563 lines) and expand fast unit test coverage.
-3. **Learner-facing milestones:** Offline caching for approved lessons/visuals, audio caching, Class 6 Tamil/Tanglish & missing visuals, and closing the concept-mastery/revision-PDF loop.
+1. **Modularization & testability:** Incrementally split `TutorScreen.kt` (~3,022 lines) and `backend/app.py` (~4,563 lines) and expand fast unit test coverage.
+2. **Learner-facing milestones:** Offline caching for approved lessons/visuals, audio caching, Class 6 Tamil/Tanglish & missing visuals, and closing the concept-mastery/revision-PDF loop.
+3. **Production visual promotion (separate approval):** Stage/promote updated replacement PNGs from PR #396 via `replace-flagged-lesson-images.yml` when authorized.
 
 ## Approval and safety constraints
 - No PR merges without explicit founder approval.

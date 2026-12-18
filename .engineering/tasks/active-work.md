@@ -11,17 +11,15 @@ This block is the durable, machine-readable repair counter for the active work h
 {"schema_version":1,"max_generations":5,"chains":[]}
 <!-- padippupal-repair-state:end -->
 
-## Repo hygiene & PR #396 readiness — current objective
+## Repo hygiene & PR #396 readiness — completed objective (2026-12-18)
 
-- **State:** IN PROGRESS — repo hygiene PR prepared on `chore/repo-hygiene-workflows-and-status` from `main@3559fafd67d830ea6464bb9ea25ff2b123952e6d`; PR #396 (`fix/lesson-image-content-alignment-batch-1`) inspected and visual/ledger fixes prepared separately.
-- **Evidence reconciled against live `main@3559faf`:**
-  - Three completed one-off workflows had no remaining references and were removed on the hygiene branch: `.github/workflows/diagnose-polaris-image.yml`, `.github/workflows/ingest-polaris-image.yml`, and `.github/workflows/pending-upload-smoke-once.yml`.
-  - `.github/workflows/replace-flagged-lesson-images.yml` is still referenced by `.github/workflows/lesson-visual-render-tests.yml` and retained.
-  - 55 open PRs were audited into stale/superseded vs. active buckets; no PRs were closed or merged without explicit founder approval.
-  - PR #396 (`fix/lesson-image-content-alignment-batch-1`, prior head `2ebefcffa5dfdbe0fcf590ca0e3482cd73d39626`) passed all build, renderer, deployed API, and Android emulator checks, but failed `Investigation guidance and ledger` (run [43024638408](https://github.com/Prav1525/Padippupal/actions/runs/43024638408)) because `TEST_INVESTIGATION.md` was not updated; local PNG inspection also revealed a label/border collision on `tea_filter` (`FILTERED TEA` at `y=610` overlapping the beaker bottom border at `y=620`).
-- **Verification target:** AutoPilot policy/unit tests, Proceed controller unit tests, `validate_investigation_ledger.py`, `git diff --check`, and exact-head GitHub Actions checks on both PRs.
-- **Safety:** No PR merge, no bulk PR closure without confirmation, no production deployment, no production DB write, and no public release.
-- **Next action:** Await CI verification on the hygiene PR and updated PR #396, then obtain explicit founder approval for merges and stale-PR closure.
+- **State:** DONE (pending PR #403 merge on exact-head green CI).
+- **Completed with founder approval:**
+  - Merged PR #396 (`fix/lesson-image-content-alignment-batch-1`, `bf9547e` -> `main@52166ff`) after fixing `tea_filter` label/border collision (visually verified via 1080×720 PNG render), appending ledger evidence, and passing 7/7 CI checks.
+  - Removed 3 completed, unreferenced one-off workflows (`diagnose-polaris-image.yml`, `ingest-polaris-image.yml`, `pending-upload-smoke-once.yml`) while retaining `replace-flagged-lesson-images.yml`.
+  - Closed 51 superseded/obsolete PRs, leaving only active/reviewable PRs open (`#398`, `#259`, `#23`).
+- **Safety:** No production database writes, no deployments, and no public releases.
+- **Next action:** Choose the next approved engineering priority (incremental modularization of `TutorScreen.kt` / `backend/app.py`, PR `#23` / `#259` review, or next learner-facing milestone).
 
 ## Historical handoff notes (superseded by live `main@3559faf`)
 

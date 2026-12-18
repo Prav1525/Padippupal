@@ -202,7 +202,7 @@ class HomeLayoutContractTests(unittest.TestCase):
     def test_home_has_one_primary_tutor_action_and_compact_secondary_actions(self):
         source = (Path(__file__).resolve().parents[2] / "app" / "src" / "main" /
                   "java" / "com" / "padippupal" / "app" / "MainActivity.kt").read_text()
-        home = source[source.index("private fun Home("):source.index("@Composable private fun Stat(")]
+        home = source[source.index("private fun Home("):source.index("private fun HomeBentoCard(")]
         self.assertIn('Text(if (tamil) "பாடத்தைத் தொடங்கு" else "Start learning"', home)
         self.assertIn('else "Scan homework"', home)
         self.assertIn('else "Exam practice"', home)
@@ -210,6 +210,9 @@ class HomeLayoutContractTests(unittest.TestCase):
         self.assertNotIn('Tile("My subjects"', home)
         self.assertNotIn('Tile("Study planner"', home)
         self.assertNotIn('"01 / 04"', home)
+        # Redundant placeholder Learn/Subjects tab was intentionally removed in Wave 1.
+        self.assertNotIn("Page.SUBJECTS", source)
+        self.assertNotIn('else "Learn"', source)
         smoke = (Path(__file__).resolve().parents[2] / ".github" / "scripts" / "android-ui-smoke.sh").read_text()
         self.assertIn('tap home.xml "Start learning"', smoke)
         self.assertNotIn('tap home.xml "Begin lesson"', smoke)

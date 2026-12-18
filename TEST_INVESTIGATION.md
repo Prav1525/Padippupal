@@ -909,3 +909,12 @@ Use this format:
 - **Evidence:** PR #403 `857557f` passed `validate` ([50217741021](https://github.com/Prav1525/Padippupal/actions/runs/50217741021)), `Investigation guidance and ledger` ([50217741078](https://github.com/Prav1525/Padippupal/actions/runs/50217741078)), `build` ([50217741058](https://github.com/Prav1525/Padippupal/actions/runs/50217741058)), `retrieve-smoke-test` ([50217741031](https://github.com/Prav1525/Padippupal/actions/runs/50217741031)), `production-image-emulator` ([50217741121](https://github.com/Prav1525/Padippupal/actions/runs/50217741121)), and `emulator-smoke (35)` ([50217741019](https://github.com/Prav1525/Padippupal/actions/runs/50217741019)).
 - **Safety:** Founder explicitly approved merging PR #396, merging PR #403, and closing 51 superseded/obsolete PRs. No production database writes, deployments, or public releases.
 - **Next action:** Complete exact-head CI verification on updated PR #403 and merge into `main`.
+
+### 2026-12-18 — Add repo-scoped cloud environment setup and dev routine skill
+- **Branch / PR:** `chore/dev-environment-setup` (branched from `main@910179c`).
+- **Root cause:** CONFIRMED — fresh cloud dev environments ship with OpenJDK 21 and Gradle 8.8 without Python backend/tooling packages, whereas PadippuPal's CI and AGP `8.7.3` require OpenJDK 17, Gradle 8.9, and `backend/requirements.txt` + `Pillow`/`requests`.
+- **Change:** Added `.agents/setup-env.sh`, `.agents/environment.json`, and `.agents/skills/padippupal-dev-routine/SKILL.md` so new cloud sessions automatically install OpenJDK 17, Gradle 8.9, and Python dependencies idempotently and document the verified local verification ladder.
+- **Result:** PASS (local toolchain install verified idempotently across two consecutive runs; Android JVM tests, debug APK build, backend pytest, and tooling pytest all passed on `main@910179c`).
+- **Evidence:** Local `gradle --no-daemon testDebugUnitTest assembleDebug` succeeded (17M `app/build/outputs/apk/debug/app-debug.apk`), `backend` `python3 -m pytest -q` passed (152 passed), `tools/` `python3 -m pytest -q` passed (40 passed), `validate_web_image_manifest.py` passed, and `bash -e -c -- "bash .agents/setup-env.sh"` verified idempotently twice.
+- **Safety:** Dev-environment configuration and docs only; no app/backend runtime code changes, no production DB writes, no deployments, and no PR merge without founder approval.
+- **Next action:** Open reviewable PR for founder review and confirm exact-head CI passes.
